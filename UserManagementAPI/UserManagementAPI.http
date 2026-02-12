@@ -1,0 +1,45 @@
+@UserManagementAPI_HostAddress = https://localhost:7154
+@ValidToken = TechHive-SecureToken-2024
+
+### 1) Invalid token - expect 401
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer invalid-token
+
+###
+
+### 2) Missing token - expect 401
+GET {{UserManagementAPI_HostAddress}}/api/users
+
+###
+
+### 3) Valid token - expect 200 and log entry (method, path, status)
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer {{ValidToken}}
+
+###
+
+### 4) Valid token - create user
+POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer {{ValidToken}}
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Doe",
+  "email": "jane.doe@techhive.com",
+  "department": "HR"
+}
+
+###
+
+### 5) Valid token - get user by ID
+GET {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: Bearer {{ValidToken}}
+
+###
+
+### 6) Valid token - non-existent user (404)
+GET {{UserManagementAPI_HostAddress}}/api/users/999
+Authorization: Bearer {{ValidToken}}
+
+###
